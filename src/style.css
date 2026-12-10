@@ -1,1 +1,39 @@
 @import "tailwindcss";
+
+@theme {
+    --color-bluish-grey: #f1f5f9;
+    --color-white-pure: #ffffff;
+    --color-grey-light: #e2e8f0;
+    --color-blue-dark: #0f172a;
+    --color-grey-mid: #64748b;
+
+    --color-blue-navy: #162438;
+    --color-blue-slate: #1e314b;
+    --color-blue-grey: #2d4363;
+    --color-white-smoke: #f8fafc;
+    --color-light-bluish-gray: #94a3b8;
+
+    --color-indigo-light: #4f46e5;
+    --color-error: #ef4444;
+    --color-completed: #10b981;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@utility flex-center {
+    @apply flex justify-center items-center;
+}
+
+@utility no-scrollbar {
+    scrollbar-width: none;
+}
+
+@layer components {
+    .btn-form {
+        @apply p-2 rounded-lg;
+    }
+
+    .btn-effect {
+        @apply transition-transform duration-150 hover:scale-105 active:scale-95;
+    }
+}
