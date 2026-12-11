@@ -6,9 +6,52 @@
     <title>Taskflow Workspace</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body class="bg-bluish-grey dark:bg-blue-navy">
-    <button id="theme-toggle" class="bg-indigo-light dark:bg-white-pure text-white-pure dark:text-blue-dark flex-center btn-form btn-effect">Theme</button>
-    <h1 class="text-blue-dark dark:text-white-smoke">Test dark mode</h1>
+  <body class="min-h-screen bg-bluish-grey dark:bg-blue-navy md:grid md:grid-cols-[240px_1fr] md:grid-rows-[64px_1fr] md:max-w-full">
+    <header class="flex justify-between w-full p-3 border-b-2 bg-card md:col-span-1 md:gap-9">
+      <div class="shrink-0 flex-center gap-3">
+        <button type="button"
+          class="dark:text-white-smoke md:hidden">
+          <i data-lucide="menu" class="btn-effect"></i>
+        </button>
+        <h1 class="title md:hidden">
+          TaskFlow
+        </h1>
+        <h2 class="title hidden md:inline">
+          Dashboard
+        </h2>
+      </div>
+      <label class="flex-1 md:flex items-center gap-3 max-w-md p-2 text-grey-mid rounded-lg border-2 border-grey-light input-group
+              dark:bg-blue-slate dark:border-blue-grey dark:text-light-bluish-gray hidden">
+        <i data-lucide="search" class="cursor-pointer"></i>
+        <input type="text" name="search" id="search" placeholder="Search"
+                class="input-base w-full">
+      </label>
+      <div class="shrink-0 flex-center gap-3">
+        <button type="button"
+              class="dark:text-white-smoke"  >
+            <i data-lucide="bell" class="btn-effect"></i>
+        </button>
+        <button id="theme-toggle" type="button"
+              aria-label="Enable dark mode" aria-pressed="false"
+              class="bg-blue-dark dark:bg-white-pure text-white-pure dark:text-blue-dark flex-center btn-form btn-effect">
+          <i data-lucide="moon" class="fill-current" id="icon-moon" aria-hidden="true"></i>
+          <i data-lucide="sun" class="hidden" id="icon-sun" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+
+    </main>
+    <aside class="hidden md:block md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3
+            md:max-w-full md:max-h-full bg-card border-r-2">
+      <div class="h-16 flex justify-around items-center border-b-2 border-grey-light 
+            dark:border-blue-grey dark:text-white-smoke">
+        <h1 class="title">
+            TaskFlow
+        </h1>
+        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+      </div>
+    </aside>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
