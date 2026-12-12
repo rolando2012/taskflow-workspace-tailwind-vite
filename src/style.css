@@ -14,6 +14,7 @@
     --color-light-bluish-gray: #94a3b8;
 
     --color-indigo-light: #4f46e5;
+    --color-indigo-vibrant: #4338ca; 
     --color-error: #ef4444;
     --color-completed: #10b981;
 }
@@ -51,5 +52,9 @@
 
     .input-group:focus-within {
         outline: 2px solid var(--color-grey-light);
+    }
+
+    .icon-chevron {
+        @apply ml-auto w-4 h-4 transition-transform group-hover:translate-x-1;
     }
 }

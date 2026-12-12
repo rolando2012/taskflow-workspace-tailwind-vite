@@ -36,6 +36,7 @@
               class="bg-blue-dark dark:bg-white-pure text-white-pure dark:text-blue-dark flex-center btn-form btn-effect">
           <i data-lucide="moon" class="fill-current" id="icon-moon" aria-hidden="true"></i>
           <i data-lucide="sun" class="hidden" id="icon-sun" aria-hidden="true"></i>
+          <span class="pl-2 hidden md:inline">Theme</span>
         </button>
       </div>
     </header>
@@ -51,6 +52,47 @@
         </h1>
         <i data-lucide="chevron-down" class="w-4 h-4"></i>
       </div>
+      <nav>
+        <ul class="p-4 *:[&_a]:rounded-md *:cursor-pointer *:my-1 *:hover:bg-bluish-grey *:hover:text-indigo-light
+              *:dark:text-light-bluish-gray *:dark:hover:bg-blue-slate *:dark:hover:text-white-smoke
+                *:[&_a]:transition-colors *:[&_a]:flex *:[&_a]:items-center *:[&_a]:gap-3 *:[&_a]:p-3">
+          <li class="bg-bluish-grey dark:bg-blue-slate text-indigo-light dark:text-white-smoke">
+              <a href="#" class="dark:text-white-smoke group">
+                <i data-lucide="layout-grid" class="fill-current"></i>
+                <span >Overview</span>
+                <i data-lucide="chevron-right" class="icon-chevron"></i>
+              </a>
+          </li>
+          <li>
+              <a href="#" class="group">
+                <i data-lucide="circle-check-big"></i>
+                <span>My Tasks</span>
+                <i data-lucide="chevron-right" class="icon-chevron"></i>
+              </a>
+          </li>
+          <li>
+              <a href="#" class="group">
+                <i data-lucide="users"></i>
+                <span>Team</span>
+                <i data-lucide="chevron-right" class="icon-chevron"></i>
+              </a>
+          </li>
+          <li>
+              <a href="#" class="group">
+                <i data-lucide="calendar"></i>
+                <span>Calendar</span>
+                <i data-lucide="chevron-right" class="icon-chevron"></i>
+              </a>
+          </li>
+          <li>
+              <a href="#" class="group">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+                <i data-lucide="chevron-right" class="icon-chevron"></i>
+              </a>
+          </li>
+        </ul>
+      </nav>
     </aside>
     <script type="module" src="/src/main.js"></script>
   </body>
