@@ -7,6 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body class="min-h-screen bg-bluish-grey dark:bg-blue-navy md:grid md:grid-cols-[240px_1fr] md:grid-rows-[64px_1fr] md:max-w-full">
+    
     <header class="flex justify-between w-full p-3 border-b-2 bg-card md:col-span-1 md:gap-9">
       <div class="shrink-0 flex-center gap-3">
         <button type="button"
@@ -40,9 +41,46 @@
         </button>
       </div>
     </header>
-    <main>
 
+    <main >
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-5
+                    *:p-5 *:bg-white-pure *:rounded-lg *:text-grey-mid *:shadow-card
+                    *:dark:bg-blue-slate *:dark:text-light-bluish-gray *:dark:shadow-card-dark">
+          <article class="lg:col-span-2">
+            <div class="flex justify-between">
+              <h2 class="card-title">Overall Progress</h2>
+              <div class="card-icon"><i data-lucide="square-pen" class="icon"></i></div>
+            </div>
+            <p ><span class="card-number">68%</span> completed</p>
+          </article>
+
+          <article>
+            <div class="flex justify-between">
+              <h2 class="card-title">Pending Tasks</h2>
+              <div class="card-icon"><i data-lucide="square-pen" class="icon"></i></div>
+            </div>
+            <p ><span class="card-number">12</span> tasks</p>
+          </article>
+
+          <article>
+            <div class="flex justify-between">
+              <h2 class="card-title">Completed Today</h2>
+              <div class="card-icon"><i data-lucide="link-interlocked" class="icon"></i></div>
+            </div>
+            <p ><span class="card-number">5</span> tasks</p>
+          </article>
+
+          <article>
+            <div class="flex justify-between">
+              <h2 class="card-title">Upcoming Deadlines</h2>
+              <div class="card-icon"><i data-lucide="link-interlocked" class="icon"></i></div>
+            </div>
+            <p ><span class="card-number">3</span> due soon</p>
+          </article>
+
+      </section>
     </main>
+
     <aside class="hidden md:block md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3
             md:max-w-full md:max-h-full bg-card border-r-2">
       <div class="h-16 flex justify-around items-center border-b-2 border-grey-light 
@@ -53,7 +91,7 @@
         <i data-lucide="chevron-down" class="w-4 h-4"></i>
       </div>
       <nav>
-        <ul class="p-4 *:[&_a]:rounded-md *:cursor-pointer *:my-1 *:hover:bg-bluish-grey *:hover:text-indigo-light
+        <ul class="p-4 *:rounded-md *:cursor-pointer *:my-1 *:hover:bg-bluish-grey *:hover:text-indigo-light
               *:dark:text-light-bluish-gray *:dark:hover:bg-blue-slate *:dark:hover:text-white-smoke
                 *:[&_a]:transition-colors *:[&_a]:flex *:[&_a]:items-center *:[&_a]:gap-3 *:[&_a]:p-3">
           <li class="bg-bluish-grey dark:bg-blue-slate text-indigo-light dark:text-white-smoke">
@@ -94,6 +132,7 @@
         </ul>
       </nav>
     </aside>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

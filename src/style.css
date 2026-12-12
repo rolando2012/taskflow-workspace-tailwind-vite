@@ -29,6 +29,14 @@
     scrollbar-width: none;
 }
 
+@utility shadow-card {
+    box-shadow: 1px 2px 6px 2px var(--color-grey-light);
+}
+
+@utility shadow-card-dark {
+    box-shadow: 1px 2px 6px 2px var(--color-blue-grey);
+}
+
 @layer components {
     .title {
         @apply text-blue-dark dark:text-white-smoke text-2xl text-center font-semibold;
@@ -56,5 +64,21 @@
 
     .icon-chevron {
         @apply ml-auto w-4 h-4 transition-transform group-hover:translate-x-1;
+    }
+
+    .card-title {
+        @apply text-lg font-semibold text-blue-dark dark:text-white-smoke;
+    }
+
+    .card-icon {
+        @apply size-10 grid place-items-center bg-grey-light rounded-md dark:bg-blue-grey;
+    }
+
+    .card-number {
+        @apply text-4xl font-semibold text-blue-dark dark:text-white-smoke;
+    }
+
+    .icon {
+        @apply size-5;
     }
 }

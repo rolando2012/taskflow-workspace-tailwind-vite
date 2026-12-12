@@ -1,5 +1,5 @@
 import './style.css';
-import { Bell, Calendar, ChevronDown, ChevronRight, CircleCheckBig, createIcons, LayoutGrid, Menu, Moon, Search, Settings, Sun, Users } from 'lucide';
+import { Bell, Calendar, ChevronDown, ChevronRight, CircleCheckBig, createIcons, LayoutGrid, LinkInterlocked, Menu, Moon, Search, Settings, SquarePen, Sun, Users } from 'lucide';
 
 createIcons({
     icons: {
@@ -14,7 +14,9 @@ createIcons({
         Users,
         ChevronRight,
         Calendar,
-        Settings
+        Settings,
+        SquarePen,
+        LinkInterlocked
     }
 });
 
