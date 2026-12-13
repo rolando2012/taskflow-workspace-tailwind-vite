@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Taskflow Workspace</title>
     <link rel="icon" type="image/svg+xml" href="/taskflow-workspace-tailwind-vite/favicon.svg" />
-    <script type="module" crossorigin src="/taskflow-workspace-tailwind-vite/assets/index-B5R6H4z4.js"></script>
-    <link rel="stylesheet" crossorigin href="/taskflow-workspace-tailwind-vite/assets/index-EyRWYIrE.css">
+    <script type="module" crossorigin src="/taskflow-workspace-tailwind-vite/assets/index-19qrLN2G.js"></script>
+    <link rel="stylesheet" crossorigin href="/taskflow-workspace-tailwind-vite/assets/index-DIt6S66i.css">
   </head>
   <body class="min-h-screen bg-bluish-grey dark:bg-blue-navy md:grid md:grid-cols-[240px_1fr] md:grid-rows-[64px_1fr] md:max-w-full">
     
@@ -44,7 +44,7 @@
       </div>
     </header>
 
-    <main >
+    <main>
       <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-5
                     *:p-5 *:bg-white-pure *:rounded-lg *:text-grey-mid *:shadow-card
                     *:dark:bg-blue-slate *:dark:text-light-bluish-gray *:dark:shadow-card-dark">
@@ -81,6 +81,75 @@
           </article>
 
       </section>
+
+      <!-- Hice otra cosa pero esta interesante -->
+      <!-- <section class="p-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 *:shadow-card 
+                      *:dark:shadow-card-dark">
+        <article class="check-card">
+          <fieldset class="check-field *:[&_input]:sr-only">
+            <legend class="text-mean">Task</legend>
+
+            <label class="check-label">
+              <input type="checkbox" name="task" class="peer">
+              <span class="text-secondary peer-checked:line-through">Task Item</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" name="review" class="peer">
+              <span class="text-secondary peer-checked:line-through">Review design</span>
+            </label>
+            <label class="check-label">
+              <input type="checkbox" name="documentation" class="peer">
+              <span class="text-secondary peer-checked:line-through">Update documentation</span>
+            </label>
+          </fieldset>
+        </article> 
+      </section> -->
+
+      <section class="p-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 *:shadow-card 
+                      *:dark:shadow-card-dark">
+        <label class="check-content">
+          <input type="checkbox" name="task-1" class="peer sr-only">
+          <strong class="text-mean peer-checked:line-through">Task 1</strong>
+          <span class="block text-secondary">Priority: medium</span>
+          <time class="block text-secondary" datetime="2027/01/01">Date: 2027/01/01</time>
+        </label>
+        <label class="check-content">
+          <input type="checkbox" name="task-2" class="peer sr-only">
+          <strong class="text-mean peer-checked:line-through">Task 2</strong>
+          <span class="block text-secondary">Priority: high</span>
+          <time class="block text-secondary" datetime="2027/01/02">Date: 2027/01/02</time>
+        </label>
+        <label class="check-content">
+          <input type="checkbox" name="task-3" class="peer sr-only">
+          <strong class="text-mean peer-checked:line-through inline">Task 3</strong>
+          <span class="block text-secondary">Priority: low</span>
+          <time class="block text-secondary" datetime="2027/01/03">Date: 2027/01/03</time>
+        </label>
+      </section>
+
+
+      <section class="m-5">
+        <form class="p-5 bg-white-pure flex flex-col sm:flex-row gap-4 rounded-lg
+                      dark:bg-blue-slate shadow-card dark:shadow-card-dark">
+          <label for="new-task" class="text-blue-dark dark:text-white-smoke font-semibold">
+            New Task
+          </label>
+          <div class="flex-1">
+            <input type="text" name="new-task" id="new-task" placeholder="Quick add task"
+                    class="border-2 border-grey-light rounded-md w-full px-1 peer
+                            focus:outline-grey-light focus:outline-2 dark:border-blue-grey
+                            dark:focus:outline-blue-slate dark:text-light-bluish-gray
+                            user-invalid:border-error"
+                    required >
+            <p class="text-error font-semibold hidden peer-user-invalid:block">Please enter a task title</p>
+          </div>
+          <button type="submit" class="bg-indigo-light text-white-smoke py-1 px-2 rounded-md
+                                        cursor-pointer btn-effect hover:bg-indigo-vibrant max-h-8">
+            Create
+          </button>
+        </form>
+      </section>
+
     </main>
 
     <aside class="hidden md:block md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3
