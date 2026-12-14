@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Taskflow Workspace</title>
     <link rel="icon" type="image/svg+xml" href="/taskflow-workspace-tailwind-vite/favicon.svg" />
-    <script type="module" crossorigin src="/taskflow-workspace-tailwind-vite/assets/index-19qrLN2G.js"></script>
-    <link rel="stylesheet" crossorigin href="/taskflow-workspace-tailwind-vite/assets/index-DIt6S66i.css">
+    <script type="module" crossorigin src="/taskflow-workspace-tailwind-vite/assets/index-D3osCMFD.js"></script>
+    <link rel="stylesheet" crossorigin href="/taskflow-workspace-tailwind-vite/assets/index-CGMxOuU2.css">
   </head>
   <body class="min-h-screen bg-bluish-grey dark:bg-blue-navy md:grid md:grid-cols-[240px_1fr] md:grid-rows-[64px_1fr] md:max-w-full">
     
@@ -44,7 +44,7 @@
       </div>
     </header>
 
-    <main>
+    <main class="@container">
       <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-5
                     *:p-5 *:bg-white-pure *:rounded-lg *:text-grey-mid *:shadow-card
                     *:dark:bg-blue-slate *:dark:text-light-bluish-gray *:dark:shadow-card-dark">
@@ -150,58 +150,89 @@
         </form>
       </section>
 
+      <section class="flex flex-col items-center gap-2 m-4
+                 text-blue-dark *:dark:text-white-smoke
+                  @md:flex-row @md:gap-7 bg-white-pure dark:bg-blue-slate 
+                  p-4 rounded-lg shadow-card dark:shadow-card-dark">
+          <img src="/taskflow-workspace-tailwind-vite/assets/vite-BF8QNONU.svg" alt="Avatar de Juan Perez" class="rounded-full">
+          <div class="@md:flex @md:flex-col">
+            <h2 class="text-xl font-semibold">Juan Perez</h2>
+            <p class="text-center @md:text-left">Designer</p>
+          </div>
+          <button type="button" class="bg-indigo-light hover:bg-indigo-vibrant text-white-smoke 
+                px-2 py-1 rounded-md btn-effect @md:ml-auto">
+                Message
+            </button>
+      </section>
+
     </main>
 
-    <aside class="hidden md:block md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3
+    <aside class="@container hidden md:flex md:flex-col md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3
             md:max-w-full md:max-h-full bg-card border-r-2">
-      <div class="h-16 flex justify-around items-center border-b-2 border-grey-light 
+      <div class="h-16 shrink-0 flex justify-around items-center border-b-2 border-grey-light 
             dark:border-blue-grey dark:text-white-smoke">
         <h1 class="title">
             TaskFlow
         </h1>
         <i data-lucide="chevron-down" class="w-4 h-4"></i>
       </div>
-      <nav>
-        <ul class="p-4 *:rounded-md *:cursor-pointer *:my-1 *:hover:bg-bluish-grey *:hover:text-indigo-light
-              *:dark:text-light-bluish-gray *:dark:hover:bg-blue-slate *:dark:hover:text-white-smoke
-                *:[&_a]:transition-colors *:[&_a]:flex *:[&_a]:items-center *:[&_a]:gap-3 *:[&_a]:p-3">
-          <li class="bg-bluish-grey dark:bg-blue-slate text-indigo-light dark:text-white-smoke">
-              <a href="#" class="dark:text-white-smoke group">
-                <i data-lucide="layout-grid" class="fill-current"></i>
-                <span >Overview</span>
-                <i data-lucide="chevron-right" class="icon-chevron"></i>
-              </a>
-          </li>
-          <li>
-              <a href="#" class="group">
-                <i data-lucide="circle-check-big"></i>
-                <span>My Tasks</span>
-                <i data-lucide="chevron-right" class="icon-chevron"></i>
-              </a>
-          </li>
-          <li>
-              <a href="#" class="group">
-                <i data-lucide="users"></i>
-                <span>Team</span>
-                <i data-lucide="chevron-right" class="icon-chevron"></i>
-              </a>
-          </li>
-          <li>
-              <a href="#" class="group">
-                <i data-lucide="calendar"></i>
-                <span>Calendar</span>
-                <i data-lucide="chevron-right" class="icon-chevron"></i>
-              </a>
-          </li>
-          <li>
-              <a href="#" class="group">
-                <i data-lucide="settings"></i>
-                <span>Settings</span>
-                <i data-lucide="chevron-right" class="icon-chevron"></i>
-              </a>
-          </li>
-        </ul>
-      </nav>
+      <div class="flex-1 flex flex-col justify-between">
+        <nav>
+          <ul class="p-4 *:rounded-md *:cursor-pointer *:my-1 *:hover:bg-bluish-grey *:hover:text-indigo-light
+                *:dark:text-light-bluish-gray *:dark:hover:bg-blue-slate *:dark:hover:text-white-smoke
+                  *:[&_a]:transition-colors *:[&_a]:flex *:[&_a]:items-center *:[&_a]:gap-3 *:[&_a]:p-3">
+            <li class="bg-bluish-grey dark:bg-blue-slate text-indigo-light dark:text-white-smoke">
+                <a href="#" class="dark:text-white-smoke group">
+                  <i data-lucide="layout-grid" class="fill-current"></i>
+                  <span >Overview</span>
+                  <i data-lucide="chevron-right" class="icon-chevron"></i>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="group">
+                  <i data-lucide="circle-check-big"></i>
+                  <span>My Tasks</span>
+                  <i data-lucide="chevron-right" class="icon-chevron"></i>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="group">
+                  <i data-lucide="users"></i>
+                  <span>Team</span>
+                  <i data-lucide="chevron-right" class="icon-chevron"></i>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="group">
+                  <i data-lucide="calendar"></i>
+                  <span>Calendar</span>
+                  <i data-lucide="chevron-right" class="icon-chevron"></i>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="group">
+                  <i data-lucide="settings"></i>
+                  <span>Settings</span>
+                  <i data-lucide="chevron-right" class="icon-chevron"></i>
+                </a>
+            </li>
+          </ul>
+        </nav>
+        <section class="flex flex-col items-center gap-2 m-4
+                 text-blue-dark *:dark:text-white-smoke
+                  @md:flex-row @md:gap-7 bg-white-pure dark:bg-blue-slate 
+                  p-4 rounded-lg shadow-card dark:shadow-card-dark">
+          <img src="/taskflow-workspace-tailwind-vite/assets/vite-BF8QNONU.svg" alt="Avatar de Juan Perez" class="rounded-full">
+          <div class="@md:flex @md:flex-col">
+            <h2 class="text-xl font-semibold">Juan Perez</h2>
+            <p class="text-center @md:text-left">Designer</p>
+          </div>
+          <button type="button" class="bg-indigo-light hover:bg-indigo-vibrant text-white-smoke 
+                px-2 py-1 rounded-md btn-effect @md:ml-auto">
+                Message
+            </button>
+        </section>
+      </div>
     </aside>
 
   </body>
