@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Taskflow Workspace</title>
     <link rel="icon" type="image/svg+xml" href="/taskflow-workspace-tailwind-vite/favicon.svg" />
-    <script type="module" crossorigin src="/taskflow-workspace-tailwind-vite/assets/index-D3osCMFD.js"></script>
-    <link rel="stylesheet" crossorigin href="/taskflow-workspace-tailwind-vite/assets/index-CGMxOuU2.css">
+    <script type="module" crossorigin src="/taskflow-workspace-tailwind-vite/assets/index-CNf4hIYe.js"></script>
+    <link rel="stylesheet" crossorigin href="/taskflow-workspace-tailwind-vite/assets/index-DVgG_rIP.css">
   </head>
   <body class="min-h-screen bg-bluish-grey dark:bg-blue-navy md:grid md:grid-cols-[240px_1fr] md:grid-rows-[64px_1fr] md:max-w-full">
     
     <header class="flex justify-between w-full p-3 border-b-2 bg-card md:col-span-1 md:gap-9">
       <div class="shrink-0 flex-center gap-3">
-        <button type="button"
+        <button type="button" aria-label="Open navigation menu" aria-expanded="false"
           class="dark:text-white-smoke md:hidden">
-          <i data-lucide="menu" class="btn-effect"></i>
+          <i data-lucide="menu" aria-hidden="true" class="btn-effect"></i>
         </button>
         <h1 class="title md:hidden">
           TaskFlow
@@ -25,21 +25,21 @@
       </div>
       <label class="flex-1 md:flex items-center gap-3 max-w-md p-2 text-grey-mid rounded-lg border-2 border-grey-light input-group
               dark:bg-blue-slate dark:border-blue-grey dark:text-light-bluish-gray hidden">
-        <i data-lucide="search" class="cursor-pointer"></i>
+        <i data-lucide="search" aria-hidden="true" class="cursor-pointer"></i>
         <input type="text" name="search" id="search" placeholder="Search"
-                class="input-base w-full">
+                aria-label="Search tasks and projects" class="input-base w-full">
       </label>
       <div class="shrink-0 flex-center gap-3">
-        <button type="button"
+        <button type="button" aria-label="View notifications"
               class="dark:text-white-smoke"  >
             <i data-lucide="bell" class="btn-effect"></i>
         </button>
         <button id="theme-toggle" type="button"
               aria-label="Enable dark mode" aria-pressed="false"
               class="bg-blue-dark dark:bg-white-pure text-white-pure dark:text-blue-dark flex-center btn-form btn-effect">
-          <i data-lucide="moon" class="fill-current" id="icon-moon" aria-hidden="true"></i>
-          <i data-lucide="sun" class="hidden" id="icon-sun" aria-hidden="true"></i>
-          <span class="pl-2 hidden md:inline">Theme</span>
+          <i data-lucide="moon" aria-hidden="true" class="fill-current" id="icon-moon" aria-hidden="true"></i>
+          <i data-lucide="sun" aria-hidden="true" class="hidden" id="icon-sun" aria-hidden="true"></i>
+          <span class="pl-2 sr-only md:not-sr-only">Theme</span>
         </button>
       </div>
     </header>
@@ -51,7 +51,10 @@
           <article class="lg:col-span-2">
             <div class="flex justify-between">
               <h2 class="card-title">Overall Progress</h2>
-              <div class="card-icon"><i data-lucide="square-pen" class="icon"></i></div>
+              <div class="card-icon">
+                <i data-lucide="square-pen" aria-label="Project statistics" aria-hidden="true"
+                  class="icon"></i>
+              </div>
             </div>
             <p ><span class="card-number">68%</span> completed</p>
           </article>
@@ -59,7 +62,10 @@
           <article>
             <div class="flex justify-between">
               <h2 class="card-title">Pending Tasks</h2>
-              <div class="card-icon"><i data-lucide="square-pen" class="icon"></i></div>
+              <div class="card-icon">
+                <i data-lucide="square-pen" aria-label="Project statistics" aria-hidden="true"
+                  class="icon"></i>
+              </div>
             </div>
             <p ><span class="card-number">12</span> tasks</p>
           </article>
@@ -67,7 +73,9 @@
           <article>
             <div class="flex justify-between">
               <h2 class="card-title">Completed Today</h2>
-              <div class="card-icon"><i data-lucide="link-interlocked" class="icon"></i></div>
+              <div class="card-icon"><i data-lucide="link-interlocked" aria-label="Project statistics" aria-hidden="true"
+                class="icon"></i>
+              </div>
             </div>
             <p ><span class="card-number">5</span> tasks</p>
           </article>
@@ -75,7 +83,8 @@
           <article>
             <div class="flex justify-between">
               <h2 class="card-title">Upcoming Deadlines</h2>
-              <div class="card-icon"><i data-lucide="link-interlocked" class="icon"></i></div>
+              <div class="card-icon"><i data-lucide="link-interlocked" aria-label="Project statistics" aria-hidden="true"
+                class="icon"></i></div>
             </div>
             <p ><span class="card-number">3</span> due soon</p>
           </article>
@@ -106,29 +115,29 @@
       </section> -->
 
       <section class="p-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 *:shadow-card 
-                      *:dark:shadow-card-dark">
+                      *:dark:shadow-card-dark" aria-label="Task list">
         <label class="check-content">
           <input type="checkbox" name="task-1" class="peer sr-only">
           <strong class="text-mean peer-checked:line-through">Task 1</strong>
           <span class="block text-secondary">Priority: medium</span>
-          <time class="block text-secondary" datetime="2027/01/01">Date: 2027/01/01</time>
+          <time class="block text-secondary" datetime="2027-01-01">Date: 2027-01-01</time>
         </label>
         <label class="check-content">
           <input type="checkbox" name="task-2" class="peer sr-only">
           <strong class="text-mean peer-checked:line-through">Task 2</strong>
           <span class="block text-secondary">Priority: high</span>
-          <time class="block text-secondary" datetime="2027/01/02">Date: 2027/01/02</time>
+          <time class="block text-secondary" datetime="2027-01-02">Date: 2027-01-02</time>
         </label>
         <label class="check-content">
           <input type="checkbox" name="task-3" class="peer sr-only">
           <strong class="text-mean peer-checked:line-through inline">Task 3</strong>
           <span class="block text-secondary">Priority: low</span>
-          <time class="block text-secondary" datetime="2027/01/03">Date: 2027/01/03</time>
+          <time class="block text-secondary" datetime="2027-01-03">Date: 2027-01-03</time>
         </label>
       </section>
 
 
-      <section class="m-5">
+      <section aria-label="Quick add task" class="m-5">
         <form class="p-5 bg-white-pure flex flex-col sm:flex-row gap-4 rounded-lg
                       dark:bg-blue-slate shadow-card dark:shadow-card-dark">
           <label for="new-task" class="text-blue-dark dark:text-white-smoke font-semibold">
@@ -136,12 +145,13 @@
           </label>
           <div class="flex-1">
             <input type="text" name="new-task" id="new-task" placeholder="Quick add task"
+                    aria-describedby="new-task-error"
                     class="border-2 border-grey-light rounded-md w-full px-1 peer
                             focus:outline-grey-light focus:outline-2 dark:border-blue-grey
                             dark:focus:outline-blue-slate dark:text-light-bluish-gray
                             user-invalid:border-error"
                     required >
-            <p class="text-error font-semibold hidden peer-user-invalid:block">Please enter a task title</p>
+            <p id="new-task-error" role="alert" class="text-error font-semibold hidden peer-user-invalid:block">Please enter a task title</p>
           </div>
           <button type="submit" class="bg-indigo-light text-white-smoke py-1 px-2 rounded-md
                                         cursor-pointer btn-effect hover:bg-indigo-vibrant max-h-8">
@@ -150,25 +160,25 @@
         </form>
       </section>
 
-      <section class="flex flex-col items-center gap-2 m-4
+      <section aria-labelledby="member-name-main" class="flex flex-col items-center gap-2 m-4
                  text-blue-dark *:dark:text-white-smoke
                   @md:flex-row @md:gap-7 bg-white-pure dark:bg-blue-slate 
                   p-4 rounded-lg shadow-card dark:shadow-card-dark">
           <img src="/taskflow-workspace-tailwind-vite/assets/vite-BF8QNONU.svg" alt="Avatar de Juan Perez" class="rounded-full">
           <div class="@md:flex @md:flex-col">
-            <h2 class="text-xl font-semibold">Juan Perez</h2>
+            <h2 id="member-name-main" class="text-xl font-semibold">Juan Perez</h2>
             <p class="text-center @md:text-left">Designer</p>
           </div>
           <button type="button" class="bg-indigo-light hover:bg-indigo-vibrant text-white-smoke 
-                px-2 py-1 rounded-md btn-effect @md:ml-auto">
+                px-2 py-1 rounded-md btn-effect @md:ml-auto" aria-label="Send message to Juan Perez">
                 Message
             </button>
       </section>
 
     </main>
 
-    <aside class="@container hidden md:flex md:flex-col md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3
-            md:max-w-full md:max-h-full bg-card border-r-2">
+    <aside aria-label="Sidebar" class="@container hidden md:flex md:flex-col md:col-start-1 md:col-end-2 
+            md:row-start-1 md:row-end-3 md:max-w-full md:max-h-full bg-card border-r-2">
       <div class="h-16 shrink-0 flex justify-around items-center border-b-2 border-grey-light 
             dark:border-blue-grey dark:text-white-smoke">
         <h1 class="title">
@@ -177,58 +187,58 @@
         <i data-lucide="chevron-down" class="w-4 h-4"></i>
       </div>
       <div class="flex-1 flex flex-col justify-between">
-        <nav>
+        <nav aria-label="Main navigation">
           <ul class="p-4 *:rounded-md *:cursor-pointer *:my-1 *:hover:bg-bluish-grey *:hover:text-indigo-light
                 *:dark:text-light-bluish-gray *:dark:hover:bg-blue-slate *:dark:hover:text-white-smoke
                   *:[&_a]:transition-colors *:[&_a]:flex *:[&_a]:items-center *:[&_a]:gap-3 *:[&_a]:p-3">
             <li class="bg-bluish-grey dark:bg-blue-slate text-indigo-light dark:text-white-smoke">
-                <a href="#" class="dark:text-white-smoke group">
-                  <i data-lucide="layout-grid" class="fill-current"></i>
+                <a href="#" aria-current="page" class="dark:text-white-smoke group">
+                  <i data-lucide="layout-grid" class="fill-current" aria-hidden="true"></i>
                   <span >Overview</span>
-                  <i data-lucide="chevron-right" class="icon-chevron"></i>
+                  <i data-lucide="chevron-right" class="icon-chevron" aria-hidden="true"></i>
                 </a>
             </li>
             <li>
                 <a href="#" class="group">
-                  <i data-lucide="circle-check-big"></i>
+                  <i data-lucide="circle-check-big" aria-hidden="true"></i>
                   <span>My Tasks</span>
-                  <i data-lucide="chevron-right" class="icon-chevron"></i>
+                  <i data-lucide="chevron-right" class="icon-chevron" aria-hidden="true"></i>
                 </a>
             </li>
             <li>
                 <a href="#" class="group">
-                  <i data-lucide="users"></i>
+                  <i data-lucide="users" aria-hidden="true"></i>
                   <span>Team</span>
-                  <i data-lucide="chevron-right" class="icon-chevron"></i>
+                  <i data-lucide="chevron-right" class="icon-chevron" aria-hidden="true"></i>
                 </a>
             </li>
             <li>
                 <a href="#" class="group">
-                  <i data-lucide="calendar"></i>
+                  <i data-lucide="calendar" aria-hidden="true"></i>
                   <span>Calendar</span>
-                  <i data-lucide="chevron-right" class="icon-chevron"></i>
+                  <i data-lucide="chevron-right" class="icon-chevron" aria-hidden="true"></i>
                 </a>
             </li>
             <li>
                 <a href="#" class="group">
-                  <i data-lucide="settings"></i>
+                  <i data-lucide="settings" aria-hidden="true"></i>
                   <span>Settings</span>
-                  <i data-lucide="chevron-right" class="icon-chevron"></i>
+                  <i data-lucide="chevron-right" class="icon-chevron" aria-hidden="true"></i>
                 </a>
             </li>
           </ul>
         </nav>
-        <section class="flex flex-col items-center gap-2 m-4
+        <section aria-labelledby="member-name-aside" class="flex flex-col items-center gap-2 m-4
                  text-blue-dark *:dark:text-white-smoke
                   @md:flex-row @md:gap-7 bg-white-pure dark:bg-blue-slate 
                   p-4 rounded-lg shadow-card dark:shadow-card-dark">
           <img src="/taskflow-workspace-tailwind-vite/assets/vite-BF8QNONU.svg" alt="Avatar de Juan Perez" class="rounded-full">
           <div class="@md:flex @md:flex-col">
-            <h2 class="text-xl font-semibold">Juan Perez</h2>
+            <h2 id="member-name-aside" class="text-xl font-semibold">Juan Perez</h2>
             <p class="text-center @md:text-left">Designer</p>
           </div>
           <button type="button" class="bg-indigo-light hover:bg-indigo-vibrant text-white-smoke 
-                px-2 py-1 rounded-md btn-effect @md:ml-auto">
+                px-2 py-1 rounded-md btn-effect @md:ml-auto" aria-label="Send message to Juan Perez">
                 Message
             </button>
         </section>
