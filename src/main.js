@@ -1,5 +1,5 @@
 import './style.css';
-import { Bell, Calendar, ChevronDown, ChevronRight, CircleCheckBig, createIcons, LayoutGrid, LinkInterlocked, Menu, Moon, Search, Settings, SquarePen, Sun, Users } from 'lucide';
+import { Bell, Calendar, ChevronDown, ChevronRight, CircleCheckBig, createIcons, LayoutGrid, LinkInterlocked, Menu, Moon, Search, Settings, SquarePen, Sun, Users, X } from 'lucide';
 
 createIcons({
     icons: {
@@ -16,13 +16,18 @@ createIcons({
         Calendar,
         Settings,
         SquarePen,
-        LinkInterlocked
+        LinkInterlocked,
+        X
     }
 });
 
 const btnMode = document.getElementById('theme-toggle');
 const iconMoon = document.getElementById('icon-moon');
 const iconSun = document.getElementById('icon-sun');
+const menuToggle = document.getElementById('menu-toggle');
+const menuClose = document.getElementById('menu-close');
+const sidebar = document.getElementById('sidebar');
+const backdrop = document.getElementById('sidebar-backdrop');
 
 function changeMode(e){
     const isDark = document.documentElement.classList.toggle('dark');
@@ -32,4 +37,32 @@ function changeMode(e){
     btnMode.setAttribute('aria-label', isDark ? 'Disable dark mode' : 'Enable dark mode');
 }
 
+function changeAside(e){
+    sidebar.classList.toggle('hidden');
+}
+
+function openMenu() {
+    sidebar.classList.remove('-translate-x-full');
+    backdrop.classList.remove('hidden');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    menuToggle.setAttribute('aria-label', 'Close navigation menu');
+    menuClose.focus();
+}
+
+function closeMenu() {
+    sidebar.classList.add('-translate-x-full');
+    backdrop.classList.add('hidden');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    menuToggle.focus();
+}
+
+
 btnMode?.addEventListener('click', changeMode);
+menuToggle?.addEventListener('click', () => {
+    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+    isOpen ? closeMenu() : openMenu();
+});
+
+menuClose?.addEventListener('click', closeMenu);
+backdrop?.addEventListener('click', closeMenu);
