@@ -113,4 +113,10 @@
     /* .check-card {
         @apply p-5 bg-white-pure dark:bg-blue-slate rounded-lg;
     } */
+
+    .card-effect {
+        @apply transition-all duration-200 border-2 border-transparent
+            hover:-translate-y-1 hover:border-indigo-light/50
+            active:scale-[0.99] has-focus-visible:ring-2 has-focus-visible:ring-indigo-light;
+    }
 }
