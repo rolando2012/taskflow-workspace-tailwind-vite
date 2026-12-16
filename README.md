@@ -1,0 +1,95 @@
+# TaskFlow - Dashboard UI
+
+Solución al reto de diseño y desarrollo frontend **TaskFlow**, un panel de control moderno, responsivo y accesible construido con **Tailwind CSS v4**, **HTML5 semántico** y **JavaScript**.
+
+---
+
+## 📋 Tabla de contenidos
+
+- [Resumen](#resumen)
+  - [El reto](#el-reto)
+  - [Capturas de pantalla](#capturas-de-pantalla)
+  - [Enlaces](#enlaces)
+- [Mi proceso](#mi-proceso)
+  - [Tecnologías utilizadas](#tecnologías-utilizadas)
+  - [Lo que aprendí](#lo-que-aprendí)
+  - [Desarrollo continuo](#desarrollo-continuo)
+- [Autor](#autor)
+
+---
+
+## 🚀 Resumen
+
+### El reto
+
+Los usuarios deben poder:
+
+- Ver el diseño óptimo de la interfaz según el tamaño de su dispositivo (**Mobile-first**, Tablet y Desktop).
+- Alternar entre el **Modo Claro (Light Mode)** y el **Modo Oscuro (Dark Mode)** con soporte accesible.
+- Abrir y cerrar el menú de navegación lateral (**Mobile Drawer**) en dispositivos móviles mediante clic o teclado (`Escape`).
+- Interactuar con estados `:hover`, `:focus`, `:active` y validación nativa (`:user-invalid`) en formularios y listas de tareas.
+- Visualizar componentes adaptables según el ancho de su contenedor mediante **Container Queries (`@container`)**.
+
+### Capturas de pantalla
+
+| Vista Desktop (Light Mode) | Vista Desktop (Dark Mode) |
+| :---: | :---: |
+| ![Desktop Light](./screenshots/desktop-light.jpeg) | ![Desktop Dark](./screenshots/desktop-dark.jpeg) |
+
+| Vista Mobile (Light Mode) | Vista Mobile (Dark Mode) |
+| :---: | :---: |
+| ![Mobile Light](./screenshots/mobile-light.png) | ![Mobile Dark](./screenshots/mobile-dark.png) |
+
+### Enlaces
+
+- **Repositorio en GitHub:** [Ver código fuente](https://github.com/rolando2012/taskflow-workspace-tailwind-vite)
+- **Sitio en vivo (Live Demo):** [Ver proyecto desplegado](https://rolando2012.github.io/taskflow-workspace-tailwind-vite/)
+
+---
+
+## 🛠️ Mi proceso
+
+### Tecnologías utilizadas
+
+- **HTML5 Semántico** (`<header>`, `<aside>`, `<main>`, `<section>`, `<article>`, `<time>`).
+- **Tailwind CSS v4** (`@theme`, `@utility`, `@layer components`, `@custom-variant dark`, `@container`).
+- **JavaScript (ES6+)** para el control del modo oscuro y la accesibilidad del menú móvil.
+- **Lucide Icons** para iconografía escalable.
+- **Accesibilidad Web (WAI-ARIA):** `aria-label`, `aria-expanded`, `aria-controls`, `aria-pressed`, `aria-current="page"`, `aria-hidden="true"` y navegación por teclado.
+
+### Lo que aprendí
+
+Durante el desarrollo de este proyecto consolidé prácticas clave de arquitectura CSS moderna y accesibilidad:
+
+1. **Arquitectura con Tailwind CSS v4:** Definición de tokens de diseño con `@theme`, creación de utilidades personalizadas mediante `@utility` (`flex-center`, `shadow-card`, `no-scrollbar`), variantes de modo oscuro basadas en clases (`@custom-variant dark`) y componentes reutilizables en `@layer components`.
+2. **Container Queries (`@container`):** Diseño de tarjetas de perfil adaptables capaces de cambiar de disposición vertical a horizontal según el ancho de su contenedor (`<aside>` vs `<main>`).
+3. **Selectores relacionales modernos (`:has()` y `peer`):** Uso de modificadores `has-checked:`, `has-focus-visible:`, `peer-checked:` y `user-invalid:` para gestionar estados de tareas completadas, anillos de foco accesible y validaciones nativas sin JavaScript extra.
+4. **Accesibilidad real (A11y):** Sincronización de estados visuales con atributos ARIA (`aria-expanded`, `aria-pressed`), gestión de foco en el drawer móvil y soporte para cierre con la tecla `Escape`.
+
+```html
+<!-- Ejemplo de componente adaptable con Container Queries -->
+<section aria-labelledby="member-name-main" class="flex flex-col items-center gap-2 @md:flex-row @md:gap-7">
+  <img src="./src/assets/vite.svg" alt="Avatar de Juan Perez" class="rounded-full">
+  <div>
+    <h2 id="member-name-main" class="text-xl font-semibold">Juan Perez</h2>
+    <p>Designer</p>
+  </div>
+  <button type="button" class="@md:ml-auto btn-effect">Message</button>
+</section>
+```
+
+### Desarrollo continuo
+
+En futuras iteraciones planeo implementar:
+
+- Persistencia de tareas y preferencia de tema usando `localStorage`.
+- Un modal accesible (`role="dialog"`) con atrapamiento de foco (*focus trap*) para mensajes directos.
+- Regiones `aria-live` para anunciar dinámicamente la creación o eliminación de tareas.
+
+---
+
+## 👤 Autor
+
+- Github - [@rolando2012](https://github.com/rolando2012)
+- LinkedIn - [Rolando Mercado Rojas
+](https://www.linkedin.com/in/rolando-mercado-rojas/)
