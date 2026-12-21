@@ -120,7 +120,7 @@
     } */
 
     .check-content {
-        @apply p-5 bg-white-pure dark:bg-blue-slate rounded-lg transition-all 
+        @apply p-5 bg-white-pure dark:bg-blue-slate rounded-lg transition-[background-color,opacity] 
                     has-checked:bg-grey-light dark:has-checked:bg-blue-grey
                     has-checked:opacity-65 cursor-pointer;
     }
@@ -134,7 +134,7 @@
     } */
 
     .card-effect {
-        @apply transition-all duration-200 border-2 border-transparent
+        @apply transition-[transform,border-color,background-color] duration-200 border-2 border-transparent
             hover:-translate-y-1 hover:border-focus-ring
             active:scale-[0.99] has-focus-visible:outline-2 
             has-focus-visible:outline-focus-ring 
