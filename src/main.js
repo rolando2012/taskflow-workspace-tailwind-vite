@@ -37,12 +37,9 @@ function changeMode(e){
     btnMode.setAttribute('aria-label', isDark ? 'Disable dark mode' : 'Enable dark mode');
 }
 
-function changeAside(e){
-    sidebar.classList.toggle('hidden');
-}
-
 function openMenu() {
     sidebar.classList.remove('-translate-x-full');
+    sidebar.classList.remove('invisible');
     backdrop.classList.remove('hidden');
     menuToggle.setAttribute('aria-expanded', 'true');
     menuToggle.setAttribute('aria-label', 'Close navigation menu');
@@ -51,12 +48,20 @@ function openMenu() {
 
 function closeMenu() {
     sidebar.classList.add('-translate-x-full');
+    sidebar.classList.add('invisible');
     backdrop.classList.add('hidden');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Open navigation menu');
     menuToggle.focus();
 }
 
+function validateKey(e){
+    if(e.key === 'Escape' && 
+        menuToggle.getAttribute('aria-expanded') === 'true'
+    ){
+        closeMenu();
+    }
+}
 
 btnMode?.addEventListener('click', changeMode);
 menuToggle?.addEventListener('click', () => {
@@ -66,3 +71,4 @@ menuToggle?.addEventListener('click', () => {
 
 menuClose?.addEventListener('click', closeMenu);
 backdrop?.addEventListener('click', closeMenu);
+document.addEventListener('keydown', validateKey);

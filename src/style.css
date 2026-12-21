@@ -17,6 +17,8 @@
     --color-indigo-vibrant: #4338ca; 
     --color-error: #ef4444;
     --color-completed: #10b981;
+
+    --color-focus-ring: var(--color-sky-500);
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -43,6 +45,22 @@
     }
 } */
 
+@layer base {
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+        outline: 2px solid var(--color-focus-ring);
+        outline-offset: 2px;
+    }
+
+    input:focus-visible {
+        outline-offset: 1px;
+    }
+}
+
 @layer components {
     .title {
         @apply text-blue-dark dark:text-white-smoke text-2xl text-center font-semibold;
@@ -61,11 +79,12 @@
     }
 
     .input-base:focus {
-        outline: none;
+        outline-color: transparent;
     }
 
-    .input-group:focus-within {
-        outline: 2px solid var(--color-grey-light);
+    .input-group:has(:focus-visible) {
+        outline: 2px solid var(--color-focus-ring);
+        outline-offset: 1px;
     }
 
     .icon-chevron {
@@ -116,7 +135,9 @@
 
     .card-effect {
         @apply transition-all duration-200 border-2 border-transparent
-            hover:-translate-y-1 hover:border-indigo-light/50
-            active:scale-[0.99] has-focus-visible:ring-2 has-focus-visible:ring-indigo-light;
+            hover:-translate-y-1 hover:border-focus-ring
+            active:scale-[0.99] has-focus-visible:outline-2 
+            has-focus-visible:outline-focus-ring 
+            has-focus-visible:outline-offset-2;
     }
 }
