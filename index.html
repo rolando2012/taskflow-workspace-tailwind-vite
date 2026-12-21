@@ -5,15 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Taskflow Workspace</title>
     <link rel="icon" type="image/svg+xml" href="/taskflow-workspace-tailwind-vite/favicon.svg" />
-    <script type="module" crossorigin src="/taskflow-workspace-tailwind-vite/assets/index-CzD9Jm9s.js"></script>
-    <link rel="stylesheet" crossorigin href="/taskflow-workspace-tailwind-vite/assets/index-Cty3c3_h.css">
+    <script type="module" crossorigin src="/taskflow-workspace-tailwind-vite/assets/index-DAjLcw5p.js"></script>
+    <link rel="stylesheet" crossorigin href="/taskflow-workspace-tailwind-vite/assets/index-BuLcFwix.css">
   </head>
   <body class="min-h-screen bg-bluish-grey dark:bg-blue-navy md:grid md:grid-cols-[240px_1fr] md:grid-rows-[64px_1fr] md:max-w-full">
     
+    <a href="#main-content" 
+      class="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:left-4 focus-visible:z-50
+        bg-indigo-light text-white-smoke px-4 py-2 rounded-md font-semibold">
+    Skip to main content
+    </a>
+
     <header class="flex justify-between w-full p-3 border-b-2 bg-card md:col-span-1 md:gap-9">
       <div class="shrink-0 flex-center gap-3">
         <button id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
-          aria-controls="sidebar"  aria-expanded="false" 
+          aria-controls="sidebar"
           class="dark:text-white-smoke md:hidden hover:bg-bluish-grey dark:hover:bg-blue-slate p-2 rounded-lg">
           <i data-lucide="menu" aria-hidden="true" class="btn-effect "></i>
         </button>
@@ -28,7 +34,7 @@
       <div class="shrink-0 flex-center gap-3">
         <button type="button" aria-label="View notifications"
               class="dark:text-white-smoke hover:bg-bluish-grey dark:hover:bg-blue-slate p-2 rounded-lg"  >
-            <i data-lucide="bell" class="btn-effect"></i>
+            <i data-lucide="bell" aria-hidden="true" class="btn-effect"></i>
         </button>
         <button id="theme-toggle" type="button"
               aria-label="Enable dark mode" aria-pressed="false"
@@ -40,7 +46,7 @@
       </div>
     </header>
 
-    <main class="@container">
+    <main id="main-content" class="@container">
       <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 p-5
                     *:p-5 *:bg-white-pure *:rounded-lg *:text-grey-mid *:shadow-card
                     *:dark:bg-blue-slate *:dark:text-light-bluish-gray *:dark:shadow-card-dark">
@@ -132,7 +138,6 @@
         </label>
       </section>
 
-
       <section aria-label="Quick add task" class="m-5">
         <form class="p-5 bg-white-pure flex flex-col sm:flex-row gap-4 rounded-lg
                       dark:bg-blue-slate shadow-card dark:shadow-card-dark">
@@ -143,9 +148,7 @@
             <input type="text" name="new-task" id="new-task" placeholder="Quick add task"
                     aria-describedby="new-task-error"
                     class="border-2 border-grey-light rounded-md w-full px-1 peer
-                            focus:outline-grey-light focus:outline-2 dark:border-blue-grey
-                            dark:focus:outline-blue-slate dark:text-light-bluish-gray
-                            user-invalid:border-error"
+                            dark:border-blue-grey dark:text-light-bluish-gray user-invalid:border-error"
                     required >
             <p id="new-task-error" role="alert" class="text-error font-semibold hidden peer-user-invalid:block">Please enter a task title</p>
           </div>
@@ -176,13 +179,13 @@
     <div id="sidebar-backdrop" class="fixed inset-0 bg-blue-navy/50 z-40 hidden md:hidden" aria-hidden="true"></div>
 
     <aside aria-label="Sidebar" id="sidebar" 
-            class="@container fixed inset-y-0 left-0 z-50 w-64 -translate-x-full transition-transform duration-300
+            class="@container fixed inset-y-0 left-0 z-50 w-64 -translate-x-full duration-300
               md:static md:w-auto md:translate-x-0 md:flex md:flex-col md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3
-              bg-card border-r-2 flex flex-col">
+              bg-card border-r-2 flex flex-col invisible md:visible transition-[transform,visibility]">
       <div class="h-16 shrink-0 flex justify-around items-center border-b-2 border-grey-light 
             dark:border-blue-grey dark:text-white-smoke">
         <a href="#" class="title">TaskFlow</a>
-        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        <i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
         <button id="menu-close" type="button" aria-label="Close navigation menu"
               class="md:hidden p-1 rounded-md hover:bg-bluish-grey dark:hover:bg-blue-slate btn-effect">
         <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
