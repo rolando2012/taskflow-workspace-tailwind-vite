@@ -28,6 +28,7 @@ Los usuarios deben poder:
 - Alternar entre el **Modo Claro (Light Mode)** y el **Modo Oscuro (Dark Mode)** con soporte accesible.
 - Abrir y cerrar el menú de navegación lateral (**Mobile Drawer**) en dispositivos móviles mediante clic o teclado (`Escape`).
 - Interactuar con estados `:hover`, `:focus`, `:active` y validación nativa (`:user-invalid`) en formularios y listas de tareas.
+- Navegar íntegramente con teclado mediante un enlace de salto (Skip Link), anillos de enfoque consistentes (:focus-visible) y cierre del menú con Escape
 - Visualizar componentes adaptables según el ancho de su contenedor mediante **Container Queries (`@container`)**.
 
 ### Capturas de pantalla
@@ -56,6 +57,7 @@ Los usuarios deben poder:
 - **JavaScript (ES6+)** para el control del modo oscuro y la accesibilidad del menú móvil.
 - **Lucide Icons** para iconografía escalable.
 - **Accesibilidad Web (WAI-ARIA):** `aria-label`, `aria-expanded`, `aria-controls`, `aria-pressed`, `aria-current="page"`, `aria-hidden="true"` y navegación por teclado.
+- **Accesibilidad real (A11y):** Implementación de Skip Link (sr-only / focus-visible:not-sr-only), anillos de foco unificados con contraste WCAG, bloqueo de tabulación en menús ocultos (invisible) y sincronización con atributos ARIA.
 
 ### Lo que aprendí
 
@@ -91,5 +93,4 @@ En futuras iteraciones planeo implementar:
 ## 👤 Autor
 
 - Github - [@rolando2012](https://github.com/rolando2012)
-- LinkedIn - [Rolando Mercado Rojas
-](https://www.linkedin.com/in/rolando-mercado-rojas/)
+- LinkedIn - [Rolando Mercado Rojas](https://www.linkedin.com/in/rolando-mercado-rojas/)
