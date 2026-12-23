@@ -177,17 +177,17 @@
     <div id="sidebar-backdrop" class="fixed inset-0 bg-blue-navy/50 z-40 hidden md:hidden" aria-hidden="true"></div>
 
     <aside aria-label="Sidebar" id="sidebar" 
-            class="@container fixed inset-y-0 left-0 z-50 w-64 -translate-x-full duration-300
+            class="@container fixed inset-y-0 left-0 z-50 w-64 -translate-x-full duration-300 pointer-events-none
               md:static md:w-auto md:translate-x-0 md:flex md:flex-col md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3
-              bg-card border-r-2 flex flex-col invisible md:visible transition-[transform,visibility]">
+              bg-card border-r-2 flex flex-col invisible md:visible transition-all transition-discrete">
       <div class="h-16 shrink-0 flex justify-around items-center border-b-2 border-grey-light 
             dark:border-blue-grey dark:text-white-smoke">
         <a href="#" class="title">TaskFlow</a>
         <i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
         <button id="menu-close" type="button" aria-label="Close navigation menu"
               class="md:hidden p-1 rounded-md hover:bg-bluish-grey dark:hover:bg-blue-slate btn-effect">
-        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
-      </button>
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
       </div>
       <div class="flex-1 flex flex-col justify-between">
         <nav aria-label="Main navigation">

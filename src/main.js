@@ -43,7 +43,12 @@ function openMenu() {
     backdrop.classList.remove('hidden');
     menuToggle.setAttribute('aria-expanded', 'true');
     menuToggle.setAttribute('aria-label', 'Close navigation menu');
-    menuClose.focus();
+    // Doble rAF garantiza que el navegador ya pintó el visibility: visible
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            menuClose.focus();
+        });
+    });
 }
 
 function closeMenu() {
