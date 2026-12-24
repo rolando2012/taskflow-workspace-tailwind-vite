@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Taskflow Workspace</title>
     <link rel="icon" type="image/svg+xml" href="/taskflow-workspace-tailwind-vite/favicon.svg" />
-    <script type="module" crossorigin src="/taskflow-workspace-tailwind-vite/assets/index-D87p8mAL.js"></script>
-    <link rel="stylesheet" crossorigin href="/taskflow-workspace-tailwind-vite/assets/index-D5GFlZlZ.css">
+    <script type="module" crossorigin src="/taskflow-workspace-tailwind-vite/assets/index-Bv0EhMN4.js"></script>
+    <link rel="stylesheet" crossorigin href="/taskflow-workspace-tailwind-vite/assets/index-DdWT7E7h.css">
   </head>
   <body class="min-h-screen bg-bluish-grey dark:bg-blue-navy md:grid md:grid-cols-[240px_1fr] md:grid-rows-[64px_1fr] md:max-w-full">
     
@@ -16,12 +16,12 @@
     Skip to main content
     </a>
 
-    <header class="flex justify-between w-full p-3 border-b-2 bg-card md:col-span-1 md:gap-9">
+    <header id="header" class="flex justify-between w-full p-3 border-b-2 bg-card md:col-span-1 md:gap-9">
       <div class="shrink-0 flex-center gap-3">
         <button id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
           aria-controls="sidebar"
-          class="dark:text-white-smoke md:hidden hover:bg-bluish-grey dark:hover:bg-blue-slate p-2 rounded-lg">
-          <i data-lucide="menu" aria-hidden="true" class="btn-effect "></i>
+          class="md:hidden btn-close btn-effect p-2">
+          <i data-lucide="menu" aria-hidden="true"></i>
         </button>
         <h1 class="title">Dashboard</h1>
       </div>
@@ -167,8 +167,9 @@
             <h2 id="member-name-main" class="text-xl font-semibold">Juan Perez</h2>
             <p class="text-center @md:text-left">Designer</p>
           </div>
-          <button type="button" class="bg-indigo-light hover:bg-indigo-vibrant text-white-smoke 
-                px-2 py-1 rounded-md btn-effect @md:ml-auto" aria-label="Send message to Juan Perez">
+          <button type="button" class="btn-primary
+                px-2 py-1 rounded-md btn-effect @md:ml-auto btn-message" 
+                aria-label="Send message to Juan Perez">
                 Message
             </button>
       </section>
@@ -178,7 +179,7 @@
     <div id="sidebar-backdrop" class="fixed inset-0 bg-blue-navy/50 z-40 hidden md:hidden" aria-hidden="true"></div>
 
     <aside aria-label="Sidebar" id="sidebar" 
-            class="@container fixed inset-y-0 left-0 z-50 w-64 -translate-x-full duration-300 pointer-events-none
+            class="@container fixed inset-y-0 left-0 z-50 w-64 -translate-x-full duration-300
               md:static md:w-auto md:translate-x-0 md:flex md:flex-col md:col-start-1 md:col-end-2 md:row-start-1 md:row-end-3
               bg-card border-r-2 flex flex-col invisible md:visible transition-all transition-discrete">
       <div class="h-16 shrink-0 flex justify-around items-center border-b-2 border-grey-light 
@@ -186,8 +187,8 @@
         <a href="#" class="title">TaskFlow</a>
         <i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
         <button id="menu-close" type="button" aria-label="Close navigation menu"
-              class="md:hidden p-1 rounded-md hover:bg-bluish-grey dark:hover:bg-blue-slate btn-effect">
-          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+              class="md:hidden btn-close btn-effect">
+          <i data-lucide="x" class="icon" aria-hidden="true"></i>
         </button>
       </div>
       <div class="flex-1 flex flex-col justify-between">
@@ -241,13 +242,41 @@
             <h2 id="member-name-aside" class="text-xl font-semibold">Juan Perez</h2>
             <p class="text-center @md:text-left">Designer</p>
           </div>
-          <button type="button" class="bg-indigo-light hover:bg-indigo-vibrant text-white-smoke 
-                px-2 py-1 rounded-md btn-effect @md:ml-auto" aria-label="Send message to Juan Perez">
+            <button type="button" class="btn-primary
+                px-2 py-1 rounded-md btn-effect @md:ml-auto btn-message" 
+                aria-label="Send message to Juan Perez">
                 Message
             </button>
         </section>
       </div>
     </aside>
 
+    <dialog id="modal-message" aria-labelledby="modal-title"
+            class="m-auto rounded-lg bg-card *:p-4">
+      <header class="flex justify-between border-b-2 w-full border-grey-light dark:border-blue-grey">
+        <h2 id="modal-title" class="card-title">Send Message to Juan Perez</h2>
+        <button type="button" aria-label="Close Message"
+                class="btn-clean btn-form btn-effect btn-close">
+          <i data-lucide="x" class="icon" aria-hidden="true"></i>
+        </button>
+      </header>
+      <form id="form-message"
+            class="flex flex-col gap-4 min-w-lg w-full">
+        <label for="subject" class="text-secondary">Subject</label>
+        <input type="text" id="subject" name="subject" autofocus
+                placeholder="Enter subject..."
+                class="input-form" required>
+        <label for="message" class="text-secondary">Message</label>
+        <textarea name="message" id="message" rows="3"
+                  placeholder="Type your message here..."
+                  class="resize-none input-form" required
+          ></textarea>
+      </form>
+      <footer class="w-full border-t-2 border-grey-light dark:border-blue-grey flex gap-4 justify-end">
+        <button type="button" class="btn-clean btn-form btn-effect text-blue-dark dark:text-white-smoke">Cancel</button>
+        <button type="submit" form="form-message" class="btn-form btn-effect btn-primary">Send Message</button>
+      </footer>
+    </dialog>
+
   </body>
 </html>
