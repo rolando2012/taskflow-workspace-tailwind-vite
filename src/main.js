@@ -28,6 +28,13 @@ const menuToggle = document.getElementById('menu-toggle');
 const menuClose = document.getElementById('menu-close');
 const sidebar = document.getElementById('sidebar');
 const backdrop = document.getElementById('sidebar-backdrop');
+const btnsMessage = document.querySelectorAll('.btn-message');
+const modalMessage = document.getElementById('modal-message');
+const btnsClose = document.querySelectorAll('.btn-clean');
+const formMessage = document.getElementById('form-message');
+const header = document.getElementById('header');
+const mainContent = document.getElementById('main-content');
+let btnCurrent = null;
 
 function changeMode(e){
     const isDark = document.documentElement.classList.toggle('dark');
@@ -43,6 +50,8 @@ function openMenu() {
     backdrop.classList.remove('hidden');
     menuToggle.setAttribute('aria-expanded', 'true');
     menuToggle.setAttribute('aria-label', 'Close navigation menu');
+    header.inert = true;
+    mainContent.inert = true;
     // Doble rAF garantiza que el navegador ya pintó el visibility: visible
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -57,23 +66,53 @@ function closeMenu() {
     backdrop.classList.add('hidden');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    header.inert = false;
+    mainContent.inert = false;
     menuToggle.focus();
 }
 
 function validateKey(e){
-    if(e.key === 'Escape' && 
-        menuToggle.getAttribute('aria-expanded') === 'true'
-    ){
+    if (e.key !== 'Escape' ) return;
+    
+    if(menuToggle.getAttribute('aria-expanded') === 'true'){
         closeMenu();
     }
 }
 
-btnMode?.addEventListener('click', changeMode);
-menuToggle?.addEventListener('click', () => {
+function toggleMenu(){
     const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
     isOpen ? closeMenu() : openMenu();
-});
+}
 
+function openMessage(e){
+    modalMessage.showModal();
+    btnCurrent = e.currentTarget;
+}
+
+function closeMessage(){
+    formMessage.reset();
+    modalMessage.close();
+    btnCurrent?.focus();
+    btnCurrent = null;
+}
+
+function controlModal(e){
+    if (e.target === modalMessage) {
+        closeMessage();
+    }
+}
+
+function cancelModal(e){
+    e.preventDefault();
+    closeMessage();
+}
+
+btnMode?.addEventListener('click', changeMode);
+menuToggle?.addEventListener('click', toggleMenu);
 menuClose?.addEventListener('click', closeMenu);
 backdrop?.addEventListener('click', closeMenu);
 document.addEventListener('keydown', validateKey);
+btnsMessage.forEach(btn => btn.addEventListener('click', openMessage));
+btnsClose.forEach( btn => btn.addEventListener('click', closeMessage));
+modalMessage.addEventListener('click', controlModal);
+modalMessage.addEventListener('cancel', cancelModal);

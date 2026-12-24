@@ -59,6 +59,10 @@
     input:focus-visible {
         outline-offset: 1px;
     }
+
+    dialog::backdrop {
+        @apply bg-blue-navy/50;
+    }
 }
 
 @layer components {
@@ -139,5 +143,18 @@
             active:scale-[0.99] has-focus-visible:outline-2 
             has-focus-visible:outline-focus-ring 
             has-focus-visible:outline-offset-2;
+    }
+
+    .btn-primary {
+        @apply bg-indigo-light hover:bg-indigo-vibrant text-white-smoke ;
+    }
+
+    .btn-close {
+        @apply p-1 rounded-md hover:bg-bluish-grey dark:hover:bg-blue-slate dark:text-white-smoke;
+    }
+
+    .input-form {
+        @apply border-2 border-grey-light rounded-md w-full p-2 
+                dark:border-blue-grey dark:text-light-bluish-gray;
     }
 }
